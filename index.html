@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Matos Restaurante • Manual Visual de Produção (POPs)</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --slate: #1e293b;
+      --muted: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --brand: #b91c1c;
+      --brand-dark: #991b1b;
+      --green: #15803d;
+      --green-bg: #f0fdf4;
+      --green-border: #86efac;
+      --red: #b91c1c;
+      --red-bg: #fef2f2;
+      --red-border: #fca5a5;
+      --amber: #b45309;
+      --amber-bg: #fffbeb;
+      --teal: #0f766e;
+      --blue: #1e3a8a;
+      --radius: 16px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.07);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+    /* Header */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 24px 18px 20px;
+      border-bottom: 4px solid #dc2626;
+    }
+    .hero-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .badge-law {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(253, 224, 71, 0.16);
+      color: #fde047;
+      border: 1px solid rgba(253, 224, 71, 0.35);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .hero p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      max-width: 680px;
+    }
+
+    /* Sticky Filter Navigation */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .nav-tabs {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      scrollbar-width: none;
+    }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--slate);
+      font-weight: 700;
+      font-size: 0.83rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 18px auto 0;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Quick Pre-Shift Self-Check Card */
+    .check-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 6px solid #d97706;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .check-banner h2 {
+      font-size: 1.02rem;
+      color: #92400e;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .check-banner p {
+      font-size: 0.85rem;
+      color: #78350f;
+      margin-bottom: 12px;
+    }
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #fde68a;
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--slate);
+      user-select: none;
+    }
+    .check-item input {
+      width: 19px;
+      height: 19px;
+      accent-color: #16a34a;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-item.done {
+      background: #f0fdf4;
+      border-color: #86efac;
+      color: #166534;
+    }
+    .check-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #92400e;
+    }
+    .check-status.ready {
+      color: #15803d;
+    }
+
+    /* POP Cards */
+    .pop-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+    .pop-header {
+      padding: 16px 18px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bg-blue { background: linear-gradient(135deg, #1e3a8a, #1d4ed8); }
+    .bg-teal { background: linear-gradient(135deg, #0f766e, #0d9488); }
+    .bg-slate { background: linear-gradient(135deg, #334155, #475569); }
+    .pop-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: rgba(255,255,255,0.18);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pop-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      width: 100%;
+    }
+    .pop-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Image Gallery Box */
+    .img-showcase {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+    .img-showcase img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+      cursor: zoom-in;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .img-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .img-dual {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    @media (min-width: 720px) {
+      .img-dual { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Certo vs Errado Columns */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 680px) {
+      .rules-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .rule-box {
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .rule-ok {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+    }
+    .rule-no {
+      background: var(--red-bg);
+      border: 1px solid var(--red-border);
+    }
+    .rule-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .rule-ok .rule-title { color: var(--green); }
+    .rule-no .rule-title { color: var(--red); }
+    .rule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+    .rule-list li {
+      padding-left: 18px;
+      position: relative;
+    }
+    .rule-ok .rule-list li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--green);
+      font-weight: 800;
+    }
+    .rule-no .rule-list li::before {
+      content: "✖";
+      position: absolute;
+      left: 0;
+      color: var(--red);
+      font-weight: 800;
+    }
+
+    /* Visual Diagram for Camara Fria */
+    .cooler-diagram {
+      background: #f0fdfa;
+      border: 2px solid #5eead4;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .cooler-title {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #0f766e;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .cooler-sectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .sector-pill {
+      background: #fff;
+      border: 1px solid #99f6e4;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      font-size: 0.82rem;
+    }
+    .sector-pill strong {
+      display: block;
+      color: #0f766e;
+      font-size: 0.88rem;
+    }
+    .shelf {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 8px;
+      border-left: 6px solid #16a34a;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .shelf.bottom-shelf {
+      border-left-color: #0284c7;
+    }
+    .shelf.floor-zone {
+      background: #fef2f2;
+      border: 2px dashed #ef4444;
+      border-left: 6px solid #dc2626;
+      margin-bottom: 0;
+    }
+    .shelf-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    /* Why & Meta Tags */
+    .why-box {
+      background: #f8fafc;
+      border-left: 4px solid #1e3a8a;
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .why-box strong { color: var(--navy); }
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 4px;
+    }
+    .pill {
+      background: #e2e8f0;
+      color: var(--slate);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* QR Generator Footer Box for Management */
+    .admin-qr-card {
+      background: #0f172a;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-top: 10px;
+    }
+    .admin-qr-card h3 {
+      font-size: 1.05rem;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+    .admin-qr-card p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+    .qr-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .qr-form input {
+      flex: 1 1 240px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #1e293b;
+      color: #fff;
+      font-size: 0.88rem;
+    }
+    .qr-form button {
+      background: #eab308;
+      color: #0f172a;
+      border: none;
+      font-weight: 800;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .qr-output {
+      margin-top: 16px;
+      display: none;
+      background: #fff;
+      color: var(--navy);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      max-width: 280px;
+    }
+    .qr-output img {
+      width: 200px;
+      height: 200px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 10px;
+      background: #fff;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: #fff;
+      color: var(--navy);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      font-size: 1.3rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="badge-law">ANVISA • RDC Nº 216/2004</div>
+      <h1>Matos Restaurante — Guia Visual da Produção</h1>
+      <p>Normas obrigatórias de higiene pessoal, câmara fria e limpeza da cozinha. Consulte abaixo as imagens do <strong>CERTO (Conforme)</strong> e do <strong>ERRADO (Proibido)</strong>.</p>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs" id="navTabs">
+      <button class="tab-btn active" data-filter="all">Todos os 5 POPs</button>
+      <button class="tab-btn" data-filter="pop1">1. Barba</button>
+      <button class="tab-btn" data-filter="pop2">2. Toucas</button>
+      <button class="tab-btn" data-filter="pop3">3. Unhas e Joias</button>
+      <button class="tab-btn" data-filter="pop4">4. Câmara Fria</button>
+      <button class="tab-btn" data-filter="pop5">5. Limpeza e Ambiente</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- AUTO-CHECKLIST RAPIDO DE 5 SEGUNDOS ANTES DE ENTRAR NA PRODUCAO -->
+    <section class="check-banner">
+      <h2>
+        <span>Checklist Rápido: Posso entrar na produção agora?</span>
+      </h2>
+      <p>Toque nos 5 itens abaixo antes de iniciar seu turno na cozinha, forno/pizzaria, churrasqueira, sushi, salgados ou saladas:</p>
+      <div class="check-grid" id="quickChecklist">
+        <label class="check-item"><input type="checkbox" /> Rosto 100% barbeado (sem barba por fazer)</label>
+        <label class="check-item"><input type="checkbox" /> Touca cobrindo 100% cabelo, orelhas e costeletas</label>
+        <label class="check-item"><input type="checkbox" /> Unhas curtas, limpas e SEM esmalte ou base</label>
+        <label class="check-item"><input type="checkbox" /> Zero anel, aliança, relógio, brinco ou piercing</label>
+        <label class="check-item"><input type="checkbox" /> Mãos lavadas e higienizadas antes de começar</label>
+      </div>
+      <div class="check-status" id="checkStatus">Marque os 5 itens obrigatórios para validar sua entrada.</div>
+    </section>
+
+    <!-- POP 1: BARBA -->
+    <article class="pop-card" data-pop="pop1">
+      <div class="pop-header bg-blue">
+        <span class="pop-tag">POP 01 • Higiene Pessoal</span>
+        <span class="pop-tag">Obrigatório na Entrada</span>
+        <h3>Barba e Pelos Faciais</h3>
+      </div>
+      <div class="pop-body">
+        <div class="img-showcase">
+          <img src="imagens/pop1_barba.jpg" alt="Guia Visual de Barba - Conforme e Não Conforme" onclick="openZoom(this.src)" />
+          <div class="img-caption">Toque na imagem para ampliar em tela cheia</div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-box rule-ok">
+            <div class="rule-title">Padrão Conforme (Obrigatório)</div>
+            <ul class="rule-list">
+              <li>Iniciar o expediente com o <strong>rosto completamente barbeado</strong> (totalmente raspado).</li>
+              <li>Pele íntegra, limpa e sem infecções ou feridas expostas.</li>
+            </ul>
+          </div>
+          <div class="rule-box rule-no">
+            <div class="rule-title">Proibido na Área de Produção</div>
+            <ul class="rule-list">
+              <li>Barba longa, curta ou aparada;</li>
+              <li>Bigode ou cavanhaque;</li>
+              <li><strong>Barba rala ou "barba por fazer"</strong>;</li>
+              <li>Pele facial irritada ou infectada.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="why-box">
+          <strong>Por que essa regra existe?</strong> Pelos faciais se soltam naturalmente enquanto falamos ou transpiramos sobre a bancada, caindo nos alimentos e utensílios. É exigência direta da Vigilância Sanitária (RDC nº 216/2004).
+        </div>
+        <div class="meta-pills">
+          <span class="pill">Cozinheiros e Ajudantes</span>
+          <span class="pill">Pizzaiolos / Forneiros</span>
+          <span class="pill">Churrasqueiros</span>
+          <span class="pill">Sushimens e Salgadeiros</span>
+          <span class="pill">Passadores e Saladeiros</span>
+          <span class="pill">Delivery (com acesso) e Visitantes</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- POP 2: TOUCAS -->
+    <article class="pop-card" data-pop="pop2">
+      <div class="pop-header bg-blue">
+        <span class="pop-tag">POP 02 • Higiene Pessoal</span>
+        <span class="pop-tag">Cobertura 100%</span>
+        <h3>Uso Correto de Toucas e Proteção Capilar</h3>
+      </div>
+      <div class="pop-body">
+        <div class="img-showcase">
+          <img src="imagens/pop2_touca.jpg" alt="Uso Correto e Incorreto de Toucas" onclick="openZoom(this.src)" />
+          <div class="img-caption">Toque na imagem para ampliar • Atenção às orelhas, costeletas e boné!</div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-box rule-ok">
+            <div class="rule-title">Como Usar Corretamente</div>
+            <ul class="rule-list">
+              <li><strong>Cobertura 100%:</strong> Todo o cabelo, nuca, <strong>orelhas e costeletas</strong> embutidos dentro da touca.</li>
+              <li><strong>Obrigatório para todos:</strong> Inclusive calvos ou cabelo bem curto (retém o suor).</li>
+              <li><strong>Com boné do uniforme:</strong> Sempre usar a <strong>touca descartável por baixo</strong> do boné.</li>
+              <li><strong>Higiene e troca:</strong> Lavar e secar as mãos antes de pôr. Trocar na hora se rasgar, molhar ou <strong>sempre que sair da área de produção</strong>.</li>
+            </ul>
+          </div>
+          <div class="rule-box rule-no">
+            <div class="rule-title">Erros Proibidos</div>
+            <ul class="rule-list">
+              <li>Franja, fios na nuca, orelhas ou costeletas para fora da touca;</li>
+              <li>Usar apenas boné ou viseira sem touca descartável por baixo;</li>
+              <li>Touca mal ajustada (descendo na testa), rasgada, molhada, suja ou reutilizada;</li>
+              <li>Grampos ou presilhas aparentes por fora da touca.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="why-box">
+          <strong>Por que essa regra existe?</strong> Evita queda de cabelos, caspa, suor e bactérias na comida, protegendo a saúde do cliente e a reputação do Matos Restaurante.
+        </div>
+      </div>
+    </article>
+
+    <!-- POP 3: UNHAS E JOIAS -->
+    <article class="pop-card" data-pop="pop3">
+      <div class="pop-header bg-blue">
+        <span class="pop-tag">POP 03 • Higiene Pessoal</span>
+        <span class="pop-tag">Zero Adornos e Esmalte</span>
+        <h3>Unhas, Esmaltes e Adornos (Joias)</h3>
+      </div>
+      <div class="pop-body">
+        <div class="img-dual">
+          <div class="img-showcase">
+            <img src="imagens/pop3_unhas.jpg" alt="Unhas Conformes e Não Conformes" onclick="openZoom(this.src)" />
+            <div class="img-caption">Padrão de Unhas e Mãos (Toque para ampliar)</div>
+          </div>
+          <div class="img-showcase">
+            <img src="imagens/pop3_joias.jpg" alt="Regulamento de Higiene para Joias na Cozinha" onclick="openZoom(this.src)" />
+            <div class="img-caption">Padrão de Brincos, Piercings e Adornos (Toque para ampliar)</div>
+          </div>
+        </div>
+        <div class="rules-grid">
+          <div class="rule-box rule-ok">
+            <div class="rule-title">Padrão Conforme</div>
+            <ul class="rule-list">
+              <li>Unhas <strong>curtas, bem aparadas e limpas</strong> (sem sujeira embaixo).</li>
+              <li>Unhas naturais: <strong>sem esmalte, sem base incolor e sem gel</strong>.</li>
+              <li>Orelhas, nariz, rosto, pescoço, pulsos e dedos 100% livres de joias/adornos.</li>
+              <li>Retirar tudo antes de entrar e higienizar bem as mãos.</li>
+            </ul>
+          </div>
+          <div class="rule-box rule-no">
+            <div class="rule-title">Estritamente Proibido</div>
+            <ul class="rule-list">
+              <li>Unhas compridas, postiças, extensões, gel, esmalte colorido ou base;</li>
+              <li><strong>Anéis e alianças</strong> (mesmo aliança lisa de casamento);</li>
+              <li>Pulseiras, relógios, colares e correntes;</li>
+              <li>Brincos grandes, <strong>brincos pequenos</strong>, piercings aparentes e alargadores.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="why-box">
+          <strong>Por que essa regra existe?</strong> Embaixo de unhas compridas e de alianças acumulam-se gordura e milhares de bactérias que o sabão não alcança. Além disso, lascas de esmalte, unhas postiças e tarraxas de brinco podem cair direto no prato do cliente.
+        </div>
+      </div>
+    </article>
+
+    <!-- POP 4: CAMARA FRIA -->
+    <article class="pop-card" data-pop="pop4">
+      <div class="pop-header bg-teal">
+        <span class="pop-tag">POP 04 • Armazenamento</span>
+        <span class="pop-tag">Cozinha &amp; Pizzaria</span>
+        <h3>Organização da Câmara Fria</h3>
+      </div>
+      <div class="pop-body">
+        <div class="cooler-diagram">
+          <div class="cooler-title">Mapa Visual de Organização da Câmara Fria</div>
+          <div class="cooler-sectors">
+            <div class="sector-pill">
+              <strong>SETOR COZINHA</strong>
+              Insumos do preparo de Almoço e Jantar
+            </div>
+            <div class="sector-pill">
+              <strong>SETOR FORNO / PIZZARIA</strong>
+              Insumos exclusivos da produção de Pizzas
+            </div>
+          </div>
+          <div class="shelf">
+            <div class="shelf-label" style="color:#15803d;">⬆ PRATELEIRAS SUPERIORES — ALIMENTOS PRONTOS</div>
+            Alimentos já prontos para consumo, sempre protegidos, organizados e <strong>devidamente identificados/etiquetados</strong>.
+          </div>
+          <div class="shelf bottom-shelf">
+            <div class="shelf-label" style="color:#0369a1;">⬇ PRATELEIRAS INFERIORES — CARNES E ALIMENTOS CRUS</div>
+            Carnes e insumos crus ficam embaixo e <strong>sempre em recipientes fechados</strong> (nunca em cima de prontos, evitando que sangue/líquido pingue e cause contaminação cruzada).
+          </div>
+          <div class="shelf floor-zone">
+            <div class="shelf-label" style="color:#b91c1c;">✖ PISO E CORREDORES — PROIBIDO COLOCAR NO CHÃO</div>
+            <strong>NUNCA</strong> deixe caixas de papelão, embalagens ou alimentos diretamente no chão. Mantenha corredores e acessos sempre livres!
+          </div>
+        </div>
+        <div class="meta-pills">
+          <span class="pill">Responsáveis diretos: Cozinheiros</span>
+          <span class="pill">Ajudantes de Cozinha</span>
+          <span class="pill">Forneiros / Pizzaiolos</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- POP 5: AMBIENTE E ESTRUTURA FISICA -->
+    <article class="pop-card" data-pop="pop5">
+      <div class="pop-header bg-slate">
+        <span class="pop-tag">POP 05 • Ambiente e Estrutura</span>
+        <span class="pop-tag">Limpeza &amp; Pragas</span>
+        <h3>Higiene do Ambiente, Superfícies, Químicos e Controle de Pragas</h3>
+      </div>
+      <div class="pop-body">
+        <div class="rules-grid">
+          <div class="rule-box rule-ok">
+            <div class="rule-title">Condutas Obrigatórias no Dia a Dia</div>
+            <ul class="rule-list">
+              <li><strong>Quando limpar:</strong> Sempre que necessário durante o turno e <strong>obrigatoriamente ao final de todas as atividades</strong>.</li>
+              <li><strong>Superfícies conservadas:</strong> Manter pisos, paredes, bancadas, mesas e tábuas de corte íntegros e sem frestas.</li>
+              <li><strong>Produtos autorizados:</strong> Usar apenas produtos de limpeza com registro no Ministério da Saúde ou frase <em>"Produto notificado na Anvisa/MS"</em> no rótulo.</li>
+              <li><strong>Guarda no DML:</strong> Guardar saneantes exclusivamente no Depósito de Material de Limpeza (longe de comida).</li>
+              <li><strong>Caixas de gordura e esgoto:</strong> Fora da área de preparo e mantidas sempre tampadas e limpas.</li>
+              <li><strong>Ventilação e luz:</strong> Ambiente ventilado, iluminado e com luminárias protegidas contra quebras.</li>
+            </ul>
+          </div>
+          <div class="rule-box rule-no">
+            <div class="rule-title">Proibido no Ambiente de Trabalho</div>
+            <ul class="rule-list">
+              <li>Usar <strong>tábuas de corte, bancadas ou mesas trincadas, rachadas</strong> ou estragadas;</li>
+              <li>Trabalhar em local com goteira, infiltração, mofo, rachadura ou parede descascando (comunicar gerência imediatamente);</li>
+              <li>Guardar detergente, água sanitária ou desinfetante junto com alimentos ou panelas;</li>
+              <li>Usar produtos de limpeza clandestinos ("de galão sem rótulo Anvisa");</li>
+              <li>Janelas sem <strong>telas milimetradas</strong> ou lâmpadas sem proteção anti-quebra;</li>
+              <li>Acumular caixas de papelão velhas, entulho ou objetos sem utilidade na cozinha/estoque;</li>
+              <li><strong>Aplicar veneno ou raticida por conta própria</strong> (somente empresa especializada credenciada).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="why-box">
+          <strong>Por que essa regra existe?</strong>
+          Uma única fresta de tábua rachada ou sujeira acumulada multiplica milhões de bactérias no calor da cozinha. Caixas velhas, falta de telas e caixa de gordura suja atraem baratas e ratos. Lâmpadas sem proteção podem estourar e jogar vidro na comida, e produtos químicos/venenos fora do padrão causam intoxicações gravíssimas.
+        </div>
+      </div>
+    </article>
+
+    <!-- GERADOR DE QR CODE PARA A GERENCIA IMPRIMIR E COLAR NOS POPs -->
+    <section class="admin-qr-card">
+      <h3>Área da Gerência • Gerador de QR Code para Impressão</h3>
+      <p>Assim que este site estiver publicado na internet, confirme o endereço (link) abaixo e clique em <strong>Gerar QR Code</strong> para baixar a imagem e colar no espaço reservado do arquivo Word (.docx):</p>
+      <div class="qr-form">
+        <input type="url" id="qrUrlInput" placeholder="Cole aqui o link final do site publicado (ex: https://matos-pops.netlify.app)" />
+        <button type="button" onclick="generateQR()">Gerar QR Code</button>
+      </div>
+      <div class="qr-output" id="qrOutputBox">
+        <img id="qrImg" src="" alt="QR Code gerado" />
+        <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px;">Pronto! Salve a imagem e insira no quadro de 3,2 cm do DOCX.</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL ZOOM DE IMAGEM -->
+  <div class="lightbox" id="lightbox" onclick="closeZoom()">
+    <button class="lightbox-close" type="button" aria-label="Fechar">&times;</button>
+    <img id="lightboxImg" src="" alt="Imagem ampliada" />
+  </div>
+
+  <script>
+    // Filter Tabs
+    const tabs = document.querySelectorAll('.tab-btn');
+    const cards = document.querySelectorAll('.pop-card');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach(c => {
+          if (filter === 'all' || c.dataset.pop === filter) {
+            c.classList.remove('hidden');
+          } else {
+            c.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Quick Pre-Shift Checklist
+    const checks = document.querySelectorAll('#quickChecklist input[type="checkbox"]');
+    const statusEl = document.getElementById('checkStatus');
+    checks.forEach(chk => {
+      chk.addEventListener('change', () => {
+        chk.parentElement.classList.toggle('done', chk.checked);
+        const doneCount = Array.from(checks).filter(c => c.checked).length;
+        if (doneCount === checks.length) {
+          statusEl.textContent = "✔ Tudo certo! Você está 100% dentro do padrão para entrar na área de produção.";
+          statusEl.classList.add('ready');
+        } else {
+          statusEl.textContent = `Faltam ${checks.length - doneCount} item(ns) obrigatório(s) para liberar sua entrada.`;
+          statusEl.classList.remove('ready');
+        }
+      });
+    });
+
+    // Lightbox Zoom
+    function openZoom(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeZoom() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Auto-fill current URL if hosted on http/https
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.location.protocol.startsWith('http')) {
+        document.getElementById('qrUrlInput').value = window.location.href;
+      }
+    });
+
+    function generateQR() {
+      const val = document.getElementById('qrUrlInput').value.trim();
+      if (!val) {
+        alert('Cole o link do site publicado primeiro!');
+        return;
+      }
+      const apiUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=12&data=' + encodeURIComponent(val);
+      document.getElementById('qrImg').src = apiUrl;
+      document.getElementById('qrOutputBox').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
